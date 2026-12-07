@@ -212,6 +212,7 @@ select.input option{color:#141414;background:#f6f3ee}
 .fallback{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);text-align:left}
 .fallback h2{margin:0 0 6px;font:400 20px/1.35 var(--serif)}
 .fallback p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.fallback--main{margin-top:22px;padding-top:0;border-top:0}
 .addr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:6px 6px 6px 16px;border:1px solid var(--line-2);border-radius:var(--r)}
 .addr a{font-weight:700;text-decoration:none;overflow-wrap:anywhere}
 .mini{flex:none;height:42px;padding:0 15px;border:1px solid var(--line-2);border-radius:9px;background:transparent;cursor:pointer;font:600 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase}
@@ -232,6 +233,14 @@ select.input option{color:#141414;background:#f6f3ee}
 .btn svg{width:19px;height:19px;flex:none}
 .btn--primary{background:var(--ink);color:var(--bg)}
 .btn--ghost{background:transparent;border:1px solid var(--line-2);color:var(--ink)}
+.alt{margin:14px 0 0;text-align:center;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.alt a{color:var(--ink);font-weight:700;text-underline-offset:3px;text-decoration-color:var(--ink-4)}
+.alt a:hover{text-decoration-color:currentColor}
+.alt + .privacy{margin-top:6px}
+.webmail{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px}
+.webmail .btn{height:54px;padding:0 14px;font-size:15px;letter-spacing:.12em}
+.webmail .btn svg{width:16px;height:16px}
+.webmail .btn:not(.btn--ghost){background:var(--ink);color:var(--bg)}
 .privacy{margin:12px 0 0;text-align:center;font-size:12px;line-height:1.5;color:var(--ink-3)}
 .privacy a{color:var(--ink-2);text-underline-offset:2px}
 
@@ -382,7 +391,7 @@ select.input option{color:#141414;background:#f6f3ee}
         <section class="step" data-step="6" aria-labelledby="q6">
           <p class="eyebrow">Frisch gezapft</p>
           <h1 class="q" id="q6" tabindex="-1">Passt alles so?</h1>
-          <p class="sub">Beim Senden öffnet sich dein E-Mail-Programm mit der fertigen Anfrage. Dort nur noch auf „Senden“ tippen.</p>
+          <p class="sub" id="sub6">Beim Senden öffnet sich dein E-Mail-Programm mit der fertigen Anfrage. Dort nur noch auf „Senden“ tippen.</p>
           <div class="ticket" id="ticket"></div>
           <div class="note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
@@ -415,15 +424,20 @@ select.input option{color:#141414;background:#f6f3ee}
             <div class="glass__mark"></div>
           </div>
           <h1 class="q" id="q7" tabindex="-1">Deine Anfrage ist raus!</h1>
-          <p class="sub">Wir melden uns kurz zur Bestätigung.</p>
-          <div class="note">
+          <p class="sub" id="sub7">Wir melden uns kurz zur Bestätigung.</p>
+          <div class="note" id="note7">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
-            <span><strong>Noch keine feste Buchung:</strong> Fest ist dein Tisch, sobald wir dir bestätigt haben. Hat sich dein E-Mail-Programm geöffnet? Dann tipp dort bitte noch auf „Senden“.</span>
+            <span><strong>Noch keine feste Buchung:</strong> Fest ist dein Tisch, sobald wir dir bestätigt haben. <span id="note7b"></span></span>
           </div>
 
-          <div class="fallback">
-            <h2>Kein E-Mail-Programm aufgegangen?</h2>
-            <p>Kein Problem: Kopier dir den Text und schick ihn einfach an diese Adresse.</p>
+          <div class="fallback" id="fallback">
+            <h2 id="fbHead">Kein E-Mail-Programm aufgegangen?</h2>
+            <p id="fbLead">Kein Problem: Kopier dir den Text und schick ihn einfach an diese Adresse.</p>
+            <div class="webmail" id="webmail" hidden>
+              <a class="btn" id="fbGmail" href="#" target="_blank" rel="noopener" data-via="gmail">Mit Gmail senden<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+              <a class="btn btn--ghost" id="fbOutlook" href="#" target="_blank" rel="noopener" data-via="outlook">Mit Outlook senden<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+            </div>
+            <p id="fbOther" hidden>Anderes Postfach, z.&nbsp;B. GMX, WEB.DE oder T-Online? Kopier den Text und schick ihn an diese Adresse:</p>
             <div class="addr">
               <a id="fbMail" href="#"></a>
               <button type="button" class="mini" id="copyAddr">Kopieren</button>
@@ -455,6 +469,7 @@ select.input option{color:#141414;background:#f6f3ee}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
         Anfrage senden
       </a>
+      <p class="alt" id="alt" hidden>E-Mails im Browser? Direkt mit <a id="altGmail" href="#" target="_blank" rel="noopener" data-via="gmail">Gmail</a> oder <a id="altOutlook" href="#" target="_blank" rel="noopener" data-via="outlook">Outlook</a> senden</p>
       <p class="privacy" id="privacy" hidden>Deine Angaben werden nur zur Bearbeitung deiner Reservierung verwendet. <a id="privacyLink" href="#" target="_blank" rel="noopener">Datenschutz</a></p>
     </div>
   </div>
@@ -536,7 +551,7 @@ select.input option{color:#141414;background:#f6f3ee}
   const bookable = (d) => d >= today0() && d <= maxDate() && !isClosed(d) && slotsFor(ymd(d)).length > 0;
 
   /* ── Zustand (bleibt erhalten, falls die Seite nach dem Mail-Programm neu lädt) ── */
-  const blank = () => ({ step: 1, date: '', time: '', persons: 0, name: '', phone: '', occasion: '', notes: '' });
+  const blank = () => ({ step: 1, date: '', time: '', persons: 0, name: '', phone: '', occasion: '', notes: '', via: '' });
   let S = blank();
   try { Object.assign(S, JSON.parse(sessionStorage.getItem(KEY) || '{}')); } catch (e) { /* egal */ }
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* egal */ } };
@@ -689,6 +704,15 @@ select.input option{color:#141414;background:#f6f3ee}
   }
   const mailto = () => `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body().replace(/\n/g, '\r\n'))}`;
   const fullText = () => `An: ${RECIPIENT}\nBetreff: ${subject()}\n\n${body()}`;
+  // Ohne Mail-Programm am Computer: Entwurf direkt im Browser-Postfach öffnen
+  const enc = encodeURIComponent;
+  const webmail = {
+    gmail: () => `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(RECIPIENT)}&su=${enc(subject())}&body=${enc(body())}`,
+    outlook: () => `https://outlook.live.com/mail/0/deeplink/compose?to=${enc(RECIPIENT)}&subject=${enc(subject())}&body=${enc(body())}`
+  };
+  const WEBMAIL = window.matchMedia('(hover: hover) and (pointer: fine)').matches;   // Computer mit Maus/Trackpad
+  const webLinks = () => document.querySelectorAll('a[data-via]');
+  function setWebLinks() { webLinks().forEach((a) => { a.href = webmail[a.dataset.via](); }); }
 
   /* ── Schritt 6: Übersicht ── */
   function renderSummary() {
@@ -709,13 +733,76 @@ select.input option{color:#141414;background:#f6f3ee}
     $('mSubj').textContent = subject();
     $('mBody').textContent = body();
     sendBtn.href = mailto();
+    setWebLinks();
+    if (WEBMAIL) $('sub6').textContent = 'Beim Senden öffnet sich dein E-Mail-Programm mit der fertigen Anfrage. Dort nur noch auf „Senden“ klicken.';
   }
 
-  /* ── Bestätigung ── */
+  /* ── Bestätigung ──
+     via: 'app' = Mail-Programm hat sich geöffnet, 'web' = Gmail/Outlook im Browser,
+          'none' = nichts ist aufgegangen (dann Senden über den Browser oder Text kopieren) */
   function renderDone() {
+    const none = S.via === 'none';
     $('reqText').textContent = fullText();
+    setWebLinks();
+    $('q7').textContent = none ? 'Fast geschafft!' : 'Deine Anfrage ist raus!';
+    $('sub7').textContent = none
+      ? (WEBMAIL
+          ? 'Bei dir hat sich kein E-Mail-Programm geöffnet. Kein Problem: Schick die Anfrage einfach über dein Postfach im Browser.'
+          : 'Bei dir hat sich kein E-Mail-Programm geöffnet. Kein Problem: Kopier dir die Anfrage und schick sie uns aus deinem Postfach.')
+      : 'Wir melden uns kurz zur Bestätigung.';
+    $('note7').hidden = none;
+    $('note7b').textContent = S.via === 'web'
+      ? 'Im neuen Tab wartet deine fertige E-Mail: dort nur noch auf „Senden“ klicken.'
+      : `Hat sich dein E-Mail-Programm geöffnet? Dann ${WEBMAIL ? 'klick' : 'tipp'} dort bitte noch auf „Senden“.`;
+    $('fallback').classList.toggle('fallback--main', none);
+    $('fbHead').hidden = none;
+    $('fbHead').textContent = S.via === 'web' ? 'Lieber anders senden?' : 'Kein E-Mail-Programm aufgegangen?';
+    $('fbLead').hidden = none;
+    $('fbLead').textContent = WEBMAIL
+      ? 'Dann schick die Anfrage über dein Postfach im Browser oder kopier dir den Text.'
+      : 'Kein Problem: Kopier dir den Text und schick ihn einfach an diese Adresse.';
+    $('webmail').hidden = !WEBMAIL;
+    $('fbGmail').classList.toggle('btn--ghost', !none);
+    $('fbOther').hidden = !WEBMAIL;
+    // Die Schaumkrone kommt erst, wenn die Anfrage wirklich auf dem Weg ist
     setFill(glassLg, 0, false);
-    setTimeout(() => setFill(glassLg, 0.8, true), reduceMotion ? 0 : 250);
+    setTimeout(() => setFill(glassLg, 0.8, !none), reduceMotion ? 0 : 250);
+  }
+
+  // Hat sich nach dem Tippen auf „Anfrage senden“ wirklich etwas geöffnet?
+  // Öffnet sich ein Mail-Programm, verliert das Fenster den Fokus (Computer) bzw. die Seite
+  // wird verdeckt (Handy). Passiert in 1,6 s nichts, zeigen wir die anderen Wege statt „ist raus“.
+  let stopWatch = () => {};
+  function sent(via) {
+    S.via = via;
+    save();
+    if (S.step === 7) render(); else go(7, 'forward');
+  }
+  function watchSend() {
+    stopWatch();
+    const t0 = Date.now();
+    let away = false;
+    const opened = () => { stopWatch(); if (S.via === 'pending' || S.via === 'none') sent('app'); };
+    const onBlur = () => { if (Date.now() - t0 < 5000) opened(); };   // später angeklickte Adresszeile o. Ä. zählt nicht
+    const onVis = () => {
+      // Verdeckt heißt noch nichts (auch Neuladen verdeckt die Seite) – erst die Rückkehr zählt
+      if (document.visibilityState === 'hidden') { if (Date.now() - t0 < 20000) { away = true; timers.forEach(clearTimeout); } }
+      else if (away) opened();
+    };
+    const timers = [
+      setTimeout(() => { if (S.via === 'pending') sent('none'); }, 1600),
+      setTimeout(() => stopWatch(), 20000)
+    ];
+    window.addEventListener('blur', onBlur);
+    document.addEventListener('visibilitychange', onVis);
+    stopWatch = () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener('blur', onBlur);
+      document.removeEventListener('visibilitychange', onVis);
+      stopWatch = () => {};
+    };
+    S.via = 'pending';
+    save();
   }
 
   /* ── Darstellung ── */
@@ -726,7 +813,7 @@ select.input option{color:#141414;background:#f6f3ee}
     pending = false;
     document.querySelectorAll('.step').forEach((el) => el.classList.toggle('is-active', Number(el.dataset.step) === k));
 
-    backBtn.classList.toggle('is-off', k === 1 || k === 7);
+    backBtn.classList.toggle('is-off', k === 1 || (k === 7 && S.via !== 'none'));
     meter.classList.toggle('is-off', k === 7);
     if (k <= STEPS) {
       const now = $('meterNow');
@@ -758,6 +845,7 @@ select.input option{color:#141414;background:#f6f3ee}
     nextBtn.hidden = k >= 6;
     sendBtn.hidden = k !== 6;
     $('privacy').hidden = k !== 6;
+    $('alt').hidden = k !== 6 || !WEBMAIL;
     let label = 'Weiter';
     if (returnTo && k < 6 && firstInvalid() === 6) label = 'Zur Übersicht';
     else if (k === 5 && !S.occasion && !S.notes.trim()) label = 'Überspringen';
@@ -873,13 +961,19 @@ select.input option{color:#141414;background:#f6f3ee}
 
   sendBtn.addEventListener('click', () => {
     sendBtn.href = mailto();                  // das Mail-Programm öffnet sich über den Link selbst
-    setTimeout(() => go(7, 'forward'), 400);
+    watchSend();
   });
+  // Gmail / Outlook im Browser: der Link öffnet einen neuen Tab mit dem fertigen Entwurf
+  webLinks().forEach((a) => a.addEventListener('click', () => {
+    a.href = webmail[a.dataset.via]();
+    stopWatch();
+    setTimeout(() => sent('web'), 150);
+  }));
 
   $('copyText').addEventListener('click', (e) => copy(fullText(), e.currentTarget, 'Text kopieren'));
   $('copyAddr').addEventListener('click', (e) => copy(RECIPIENT, e.currentTarget, 'Kopieren'));
   $('again').addEventListener('click', () => {
-    S = blank(); view = null; returnTo = false; save();
+    stopWatch(); S = blank(); view = null; returnTo = false; save();
     nameIn.value = phoneIn.value = notesIn.value = ''; occIn.value = '';
     go(1, 'back');
   });
@@ -895,6 +989,7 @@ select.input option{color:#141414;background:#f6f3ee}
 
   /* ── Start ── */
   if (!(S.step >= 1 && S.step <= 7)) S.step = 1;
+  if (S.via === 'pending') { S.via = 'app'; S.step = 7; }   // Seite wurde beim Wechsel ins Mail-Programm neu geladen
   S.step = S.step === 7 ? (firstInvalid() === 6 ? 7 : firstInvalid()) : Math.min(S.step, firstInvalid());
   try { history.replaceState({ i: 0 }, ''); } catch (e) { /* egal */ }
   render();
