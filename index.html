@@ -237,10 +237,25 @@ select.input option{color:#141414;background:#f6f3ee}
 .alt a{color:var(--ink);font-weight:700;text-underline-offset:3px;text-decoration-color:var(--ink-4)}
 .alt a:hover{text-decoration-color:currentColor}
 .alt + .privacy{margin-top:6px}
-.webmail{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px}
-.webmail .btn{height:54px;padding:0 14px;font-size:15px;letter-spacing:.12em}
-.webmail .btn svg{width:16px;height:16px}
-.webmail .btn:not(.btn--ghost){background:var(--ink);color:var(--bg)}
+.mailers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.mailer{display:flex;align-items:center;justify-content:center;gap:11px;height:58px;padding:0 12px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--fill-1);color:var(--ink);text-decoration:none;font:600 18px/1 var(--cond);letter-spacing:.03em;transition:background .2s,border-color .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+.mailer:active{transform:scale(.98)}
+@media (hover:hover){.mailer:hover{background:rgba(246,243,238,.09);border-color:rgba(246,243,238,.42)}}
+.mailer svg,.ico{flex:none;width:24px;height:24px}
+.ico{display:grid;place-items:center;border-radius:6px;font:600 9.5px/1 var(--cond);font-style:normal;letter-spacing:.02em}
+.ico--gmx{background:#1c449b;color:#fff}
+.ico--webde{background:#ffd800;color:#111;font-size:7px;letter-spacing:-.01em}
+.pasted{display:flex;gap:11px;margin:0 0 18px;padding:13px 15px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--fill-1);font-size:14px;line-height:1.55;color:var(--ink-2);animation:rise .35s var(--ease)}
+.pasted svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--ink)}
+.pasted b{color:var(--ink);font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.reqbox{margin:10px 0 0;text-align:center}
+.reqbox summary{display:inline-block;padding:8px 10px;cursor:pointer;list-style:none;font:600 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);text-decoration:underline;text-decoration-color:var(--ink-4);text-underline-offset:5px}
+.reqbox summary::-webkit-details-marker{display:none}
+.reqbox[open] summary{color:var(--ink-2)}
+.reqbox .req{margin:8px 0 0;text-align:left}
+.reqbox + .callme{margin-top:20px}
+.nw{white-space:nowrap}
 .privacy{margin:12px 0 0;text-align:center;font-size:12px;line-height:1.5;color:var(--ink-3)}
 .privacy a{color:var(--ink-2);text-underline-offset:2px}
 
@@ -432,21 +447,24 @@ select.input option{color:#141414;background:#f6f3ee}
 
           <div class="fallback" id="fallback">
             <h2 id="fbHead">Kein E-Mail-Programm aufgegangen?</h2>
-            <p id="fbLead">Kein Problem: Kopier dir den Text und schick ihn einfach an diese Adresse.</p>
-            <div class="webmail" id="webmail" hidden>
-              <a class="btn" id="fbGmail" href="#" target="_blank" rel="noopener" data-via="gmail">Mit Gmail senden<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
-              <a class="btn btn--ghost" id="fbOutlook" href="#" target="_blank" rel="noopener" data-via="outlook">Mit Outlook senden<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+            <p id="fbLead">Dann wähl einfach dein Postfach:</p>
+            <div class="mailers">
+              <a class="mailer" href="#" target="_blank" rel="noopener" data-mailer="gmail"><svg aria-hidden="true" viewBox="52 42 88 66"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg><span>Gmail</span></a>
+              <a class="mailer" href="#" target="_blank" rel="noopener" data-mailer="outlook"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="3.5" width="15" height="17" rx="2.5" fill="#28a8ea"/><path d="M8.5 9.2 15.5 13.6 22.5 9.2" fill="none" stroke="#0a5ea8" stroke-width="1.3"/><rect x="1" y="6" width="12.5" height="12" rx="2.5" fill="#0f6cbd"/><ellipse cx="7.25" cy="12" rx="2.75" ry="3.3" fill="none" stroke="#fff" stroke-width="1.8"/></svg><span>Outlook</span></a>
+              <a class="mailer" href="#" target="_blank" rel="noopener" data-mailer="gmx"><i class="ico ico--gmx" aria-hidden="true">GMX</i><span>GMX</span></a>
+              <a class="mailer" href="#" target="_blank" rel="noopener" data-mailer="webde"><i class="ico ico--webde" aria-hidden="true">WEB.DE</i><span>WEB.DE</span></a>
             </div>
-            <p id="fbOther" hidden>Anderes Postfach, z.&nbsp;B. GMX, WEB.DE oder T-Online? Kopier den Text und schick ihn an diese Adresse:</p>
+            <div class="pasted" id="pasted" role="status" hidden></div>
+            <p class="fb-other">Anderes Postfach? Kopier den Text und schick ihn an diese Adresse:</p>
             <div class="addr">
               <a id="fbMail" href="#"></a>
               <button type="button" class="mini" id="copyAddr">Kopieren</button>
             </div>
-            <pre class="req" id="reqText"></pre>
             <button type="button" class="btn btn--ghost" id="copyText">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
               <span>Text kopieren</span>
             </button>
+            <details class="reqbox" id="reqBox"><summary>Text ansehen</summary><pre class="req" id="reqText"></pre></details>
             <p class="callme">Oder ruf kurz an: <a class="tel" href="#"></a></p>
           </div>
 
@@ -469,7 +487,7 @@ select.input option{color:#141414;background:#f6f3ee}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
         Anfrage senden
       </a>
-      <p class="alt" id="alt" hidden>E-Mails im Browser? Direkt mit <a id="altGmail" href="#" target="_blank" rel="noopener" data-via="gmail">Gmail</a> oder <a id="altOutlook" href="#" target="_blank" rel="noopener" data-via="outlook">Outlook</a> senden</p>
+      <p class="alt" id="alt" hidden>E-Mails im Browser? Direkt mit <a id="altGmail" href="#" target="_blank" rel="noopener" data-mailer="gmail">Gmail</a> oder <a id="altOutlook" href="#" target="_blank" rel="noopener" data-mailer="outlook">Outlook</a> senden</p>
       <p class="privacy" id="privacy" hidden>Deine Angaben werden nur zur Bearbeitung deiner Reservierung verwendet. <a id="privacyLink" href="#" target="_blank" rel="noopener">Datenschutz</a></p>
     </div>
   </div>
@@ -704,15 +722,21 @@ select.input option{color:#141414;background:#f6f3ee}
   }
   const mailto = () => `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body().replace(/\n/g, '\r\n'))}`;
   const fullText = () => `An: ${RECIPIENT}\nBetreff: ${subject()}\n\n${body()}`;
-  // Ohne Mail-Programm am Computer: Entwurf direkt im Browser-Postfach öffnen
+  // Postfächer im Browser. Gmail und Outlook öffnen am Computer einen fertigen Entwurf;
+  // GMX und WEB.DE (und alle auf dem Handy) öffnen das Postfach, der Text liegt dann schon in der Zwischenablage.
   const enc = encodeURIComponent;
-  const webmail = {
-    gmail: () => `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(RECIPIENT)}&su=${enc(subject())}&body=${enc(body())}`,
-    outlook: () => `https://outlook.live.com/mail/0/deeplink/compose?to=${enc(RECIPIENT)}&subject=${enc(subject())}&body=${enc(body())}`
+  const MAILERS = {
+    gmail:   { name: 'Gmail',   home: 'https://mail.google.com/',
+               compose: () => `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(RECIPIENT)}&su=${enc(subject())}&body=${enc(body())}` },
+    outlook: { name: 'Outlook', home: 'https://outlook.live.com/mail/',
+               compose: () => `https://outlook.live.com/mail/0/deeplink/compose?to=${enc(RECIPIENT)}&subject=${enc(subject())}&body=${enc(body())}` },
+    gmx:     { name: 'GMX',     home: 'https://www.gmx.net/' },
+    webde:   { name: 'WEB.DE',  home: 'https://web.de/' }
   };
   const WEBMAIL = window.matchMedia('(hover: hover) and (pointer: fine)').matches;   // Computer mit Maus/Trackpad
-  const webLinks = () => document.querySelectorAll('a[data-via]');
-  function setWebLinks() { webLinks().forEach((a) => { a.href = webmail[a.dataset.via](); }); }
+  const prefilled = (k) => WEBMAIL && !!MAILERS[k].compose;
+  const mailerLinks = () => document.querySelectorAll('a[data-mailer]');
+  function setWebLinks() { mailerLinks().forEach((a) => { const k = a.dataset.mailer; a.href = prefilled(k) ? MAILERS[k].compose() : MAILERS[k].home; }); }
 
   /* ── Schritt 6: Übersicht ── */
   function renderSummary() {
@@ -746,9 +770,7 @@ select.input option{color:#141414;background:#f6f3ee}
     setWebLinks();
     $('q7').textContent = none ? 'Fast geschafft!' : 'Deine Anfrage ist raus!';
     $('sub7').textContent = none
-      ? (WEBMAIL
-          ? 'Bei dir hat sich kein E-Mail-Programm geöffnet. Kein Problem: Schick die Anfrage einfach über dein Postfach im Browser.'
-          : 'Bei dir hat sich kein E-Mail-Programm geöffnet. Kein Problem: Kopier dir die Anfrage und schick sie uns aus deinem Postfach.')
+      ? 'Bei dir hat sich kein E-Mail-Programm geöffnet. Kein Problem: Wähl einfach dein Postfach.'
       : 'Wir melden uns kurz zur Bestätigung.';
     $('note7').hidden = none;
     $('note7b').textContent = S.via === 'web'
@@ -758,12 +780,7 @@ select.input option{color:#141414;background:#f6f3ee}
     $('fbHead').hidden = none;
     $('fbHead').textContent = S.via === 'web' ? 'Lieber anders senden?' : 'Kein E-Mail-Programm aufgegangen?';
     $('fbLead').hidden = none;
-    $('fbLead').textContent = WEBMAIL
-      ? 'Dann schick die Anfrage über dein Postfach im Browser oder kopier dir den Text.'
-      : 'Kein Problem: Kopier dir den Text und schick ihn einfach an diese Adresse.';
-    $('webmail').hidden = !WEBMAIL;
-    $('fbGmail').classList.toggle('btn--ghost', !none);
-    $('fbOther').hidden = !WEBMAIL;
+    $('pasted').hidden = true;
     // Die Schaumkrone kommt erst, wenn die Anfrage wirklich auf dem Weg ist
     setFill(glassLg, 0, false);
     setTimeout(() => setFill(glassLg, 0.8, !none), reduceMotion ? 0 : 250);
@@ -899,6 +916,25 @@ select.input option{color:#141414;background:#f6f3ee}
     btn._t = setTimeout(() => { target.textContent = label; }, 2200);
   }
 
+  // Sofort im Klick kopieren, bevor der neue Tab den Fokus übernimmt
+  function copyNow(text) {
+    let ok = false;
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    if (!ok && navigator.clipboard) { try { navigator.clipboard.writeText(text); ok = true; } catch (e) { /* egal */ } }
+    return ok;
+  }
+  function showPasted(k, ok) {
+    const el = $('pasted');
+    el.innerHTML = ICON_CHECK + `<span>${ok ? '<b>Text kopiert.</b> ' : ''}Jetzt bei ${esc(MAILERS[k].name)} eine neue <span class="nw">E-Mail</span> an <b>${esc(RECIPIENT)}</b> schreiben, ${ok ? 'Text einfügen' : 'den Text unten kopieren und einfügen'} und senden. Wir melden uns dann kurz zur Bestätigung.</span>`;
+    el.hidden = false;
+    if (!ok) $('reqBox').open = true;
+  }
+
+  const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>';
   const ICON_STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>';
   const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
 
@@ -963,11 +999,18 @@ select.input option{color:#141414;background:#f6f3ee}
     sendBtn.href = mailto();                  // das Mail-Programm öffnet sich über den Link selbst
     watchSend();
   });
-  // Gmail / Outlook im Browser: der Link öffnet einen neuen Tab mit dem fertigen Entwurf
-  webLinks().forEach((a) => a.addEventListener('click', () => {
-    a.href = webmail[a.dataset.via]();
+  // Postfach im Browser: neuer Tab mit fertigem Entwurf (Gmail/Outlook am Computer)
+  // oder Postfach öffnen + Text schon kopiert (GMX, WEB.DE, Handy)
+  mailerLinks().forEach((a) => a.addEventListener('click', () => {
+    const k = a.dataset.mailer;
     stopWatch();
-    setTimeout(() => sent('web'), 150);
+    if (prefilled(k)) {
+      a.href = MAILERS[k].compose();
+      setTimeout(() => sent('web'), 150);
+      return;
+    }
+    a.href = MAILERS[k].home;
+    showPasted(k, copyNow(body()));
   }));
 
   $('copyText').addEventListener('click', (e) => copy(fullText(), e.currentTarget, 'Text kopieren'));
