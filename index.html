@@ -249,12 +249,6 @@ select.input option{color:#141414;background:#f6f3ee}
 .pasted svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--ink)}
 .pasted b{color:var(--ink);font-weight:700}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.reqbox{margin:10px 0 0;text-align:center}
-.reqbox summary{display:inline-block;padding:8px 10px;cursor:pointer;list-style:none;font:600 13px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);text-decoration:underline;text-decoration-color:var(--ink-4);text-underline-offset:5px}
-.reqbox summary::-webkit-details-marker{display:none}
-.reqbox[open] summary{color:var(--ink-2)}
-.reqbox .req{margin:8px 0 0;text-align:left}
-.reqbox + .callme{margin-top:20px}
 .nw{white-space:nowrap}
 .privacy{margin:12px 0 0;text-align:center;font-size:12px;line-height:1.5;color:var(--ink-3)}
 .privacy a{color:var(--ink-2);text-underline-offset:2px}
@@ -460,11 +454,11 @@ select.input option{color:#141414;background:#f6f3ee}
               <a id="fbMail" href="#"></a>
               <button type="button" class="mini" id="copyAddr">Kopieren</button>
             </div>
+            <pre class="req" id="reqText"></pre>
             <button type="button" class="btn btn--ghost" id="copyText">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
               <span>Text kopieren</span>
             </button>
-            <details class="reqbox" id="reqBox"><summary>Text ansehen</summary><pre class="req" id="reqText"></pre></details>
             <p class="callme">Oder ruf kurz an: <a class="tel" href="#"></a></p>
           </div>
 
@@ -931,7 +925,6 @@ select.input option{color:#141414;background:#f6f3ee}
     const el = $('pasted');
     el.innerHTML = ICON_CHECK + `<span>${ok ? '<b>Text kopiert.</b> ' : ''}Jetzt bei ${esc(MAILERS[k].name)} eine neue <span class="nw">E-Mail</span> an <b>${esc(RECIPIENT)}</b> schreiben, ${ok ? 'Text einfügen' : 'den Text unten kopieren und einfügen'} und senden. Wir melden uns dann kurz zur Bestätigung.</span>`;
     el.hidden = false;
-    if (!ok) $('reqBox').open = true;
   }
 
   const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></svg>';
