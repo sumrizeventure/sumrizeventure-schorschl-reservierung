@@ -147,19 +147,29 @@ main{flex:1;padding:18px 22px 8px}
 .chip{height:54px;border:1px solid var(--line-2);border-radius:var(--r);background:transparent;cursor:pointer;font:500 21px/1 var(--cond);letter-spacing:.04em;font-variant-numeric:tabular-nums;transition:background .25s,border-color .25s,color .25s,transform .15s}
 .chip:active{transform:scale(.96)}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.chips--persons .chip{height:70px;font-size:31px}
+.chips--persons{grid-template-columns:repeat(5,1fr)}
+.chips--persons .chip{height:64px;font-size:28px}
 .chips--persons .chip--more{grid-column:1/-1;height:54px;font:600 15px/1 var(--cond);letter-spacing:.15em;text-transform:uppercase}
 
 /* Hinweise */
-.note,.callout{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:15px 16px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--fill-1);font-size:14px;line-height:1.6;color:var(--ink-2);text-align:left}
+.note{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;padding:15px 16px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--fill-1);font-size:14px;line-height:1.6;color:var(--ink-2);text-align:left}
 .note svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--ink)}
 .note strong{color:var(--ink);font-weight:700}
-.note a,.callout a.num{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--ink-4);text-underline-offset:4px;white-space:nowrap}
-.callout{display:block;font-size:15px}
-.callout p{margin:0 0 14px}
+.note a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--ink-4);text-underline-offset:4px;white-space:nowrap}
 
 /* Formularfelder */
 .field{margin:0 0 22px}
+.more{margin:18px 0 0;animation:rise .35s var(--ease)}
+.stepper{display:grid;grid-template-columns:64px 1fr 64px;gap:8px}
+.stepper__btn{display:grid;place-items:center;height:64px;padding:0;border:1px solid var(--line-2);border-radius:var(--r);background:transparent;color:var(--ink);cursor:pointer;transition:opacity .2s,background .2s}
+.stepper__btn svg{width:22px;height:22px}
+.stepper__btn:disabled{opacity:.28;cursor:default}
+@media (hover:hover){.stepper__btn:not(:disabled):hover{background:rgba(246,243,238,.07)}}
+.stepper__input{height:64px;padding:0 8px;text-align:center;font:500 30px/1 var(--cond);letter-spacing:.02em}
+.groupnote{margin:18px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-3);transition:color .3s}
+.groupnote a{color:var(--ink-2);font-weight:700;white-space:nowrap;text-underline-offset:3px;text-decoration-color:var(--ink-4)}
+.groupnote.is-loud{padding:15px 16px;border:1px solid rgba(246,243,238,.45);border-radius:var(--r);background:var(--fill-1);font-size:14.5px;color:var(--ink);animation:rise .35s var(--ease)}
+.groupnote.is-loud a{color:var(--ink)}
 .lbl{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 9px;font:600 13.5px/1.2 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
 .lbl small{font:500 13px/1 var(--cond);letter-spacing:.06em;text-transform:none;color:var(--ink-3)}
 .input{display:block;width:100%;height:56px;padding:0 16px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--fill-1);color:var(--ink);font:400 16px/1.4 var(--serif);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,background .2s}
@@ -347,37 +357,21 @@ select.input option{color:#141414;background:#f6f3ee}
           <h1 class="q" id="q3" tabindex="-1">Wie viele seid ihr?</h1>
           <p class="sub">Dich mitgezählt.</p>
           <div class="chips chips--persons" id="persons" role="group" aria-labelledby="q3"></div>
-          <div class="callout" id="bigGroup" hidden>
-            <p>Für größere Gruppen ruf uns bitte kurz an: <a class="num tel" href="#"></a></p>
-            <a class="btn btn--primary tel" href="#">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-              Jetzt anrufen
-            </a>
+          <div class="more" id="more" hidden>
+            <label class="lbl" for="groupSize">Wie viele genau?</label>
+            <div class="stepper">
+              <button type="button" class="stepper__btn" id="grpMinus" aria-label="Eine Person weniger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+              <input class="input stepper__input" id="groupSize" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-describedby="groupNote">
+              <button type="button" class="stepper__btn" id="grpPlus" aria-label="Eine Person mehr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            </div>
           </div>
+          <p class="groupnote" id="groupNote">Ihr plant etwas Größeres oder wollt die Bar exklusiv? Schreibt’s uns im nächsten Schritt einfach unter Anmerkungen. Oder ruft kurz an: <a class="tel" href="#"></a></p>
         </section>
 
-        <!-- 4 · Name + Telefon -->
+        <!-- 4 · Anlass + Anmerkungen (optional) -->
         <section class="step" data-step="4" aria-labelledby="q4">
-          <p class="eyebrow" id="ctx4"></p>
-          <h1 class="q" id="q4" tabindex="-1">Auf welchen Namen?</h1>
-          <p class="sub">Für Rückfragen rufen wir dich kurz an.</p>
-          <div class="field" id="fName">
-            <label class="lbl" for="name">Name</label>
-            <input class="input" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" placeholder="Vor- und Nachname" aria-describedby="nameErr" required>
-            <p class="err" id="nameErr">Bitte gib deinen Namen an.</p>
-          </div>
-          <div class="field" id="fPhone">
-            <label class="lbl" for="phone">Telefon</label>
-            <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="30" placeholder="z.&nbsp;B. 0170 1234567" aria-describedby="phoneHint phoneErr" required>
-            <p class="hint" id="phoneHint">Nur für Rückfragen zu deiner Reservierung.</p>
-            <p class="err" id="phoneErr">Bitte gib eine Telefonnummer an, unter der wir dich erreichen.</p>
-          </div>
-        </section>
-
-        <!-- 5 · Anlass + Anmerkungen (optional) -->
-        <section class="step" data-step="5" aria-labelledby="q5">
           <p class="eyebrow">Optional</p>
-          <h1 class="q" id="q5" tabindex="-1">Noch was, das wir wissen sollten?</h1>
+          <h1 class="q" id="q4" tabindex="-1">Noch was, das wir wissen sollten?</h1>
           <p class="sub">Ganz freiwillig – hilft uns aber, alles für euch vorzubereiten.</p>
           <div class="field">
             <label class="lbl" for="occasion">Anlass <small>optional</small></label>
@@ -393,6 +387,24 @@ select.input option{color:#141414;background:#f6f3ee}
             <label class="lbl" for="notes">Anmerkungen <small>optional</small></label>
             <textarea class="input" id="notes" name="notes" maxlength="400" rows="4" placeholder="z.&nbsp;B. „Gern ein Tisch am Fenster“ oder „Zwei von uns kommen etwas später“"></textarea>
             <span class="counter" id="counter" aria-live="polite">0 / 400</span>
+          </div>
+        </section>
+
+        <!-- 5 · Name + Telefon -->
+        <section class="step" data-step="5" aria-labelledby="q5">
+          <p class="eyebrow" id="ctx5"></p>
+          <h1 class="q" id="q5" tabindex="-1">Auf welchen Namen?</h1>
+          <p class="sub">Für Rückfragen rufen wir dich kurz an.</p>
+          <div class="field" id="fName">
+            <label class="lbl" for="name">Name</label>
+            <input class="input" id="name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" placeholder="Vor- und Nachname" aria-describedby="nameErr" required>
+            <p class="err" id="nameErr">Bitte gib deinen Namen an.</p>
+          </div>
+          <div class="field" id="fPhone">
+            <label class="lbl" for="phone">Telefon</label>
+            <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="30" placeholder="z.&nbsp;B. 0170 1234567" aria-describedby="phoneHint phoneErr" required>
+            <p class="hint" id="phoneHint">Nur für Rückfragen zu deiner Reservierung.</p>
+            <p class="err" id="phoneErr">Bitte gib eine Telefonnummer an, unter der wir dich erreichen.</p>
           </div>
         </section>
 
@@ -499,7 +511,8 @@ select.input option{color:#141414;background:#f6f3ee}
     phoneDisplay: '0176 931 309 58',
     phoneHref: '+4917693130958',
     privacyUrl: 'https://www.schorschl.de/kontakt/datenschutzerklarung/',
-    maxPersons: 8,
+    maxPersons: 10,         // Kacheln 1–10, danach „Mehr als 10 Personen“ mit Zahlenfeld
+    groupMax: 30,           // im Zahlenfeld: ab hier „30+“ und der Gruppenhinweis wird deutlicher (keine Sperre)
     // Öffnungszeit je Wochentag (0 = Sonntag … 6 = Samstag)
     opening: ['18:00', '17:00', '17:00', '17:00', '17:00', '17:00', '17:00'],
     lastSlot: '22:30',      // letzte wählbare Ankunftszeit
@@ -543,7 +556,8 @@ select.input option{color:#141414;background:#f6f3ee}
   const fmtLong = (d) => `${DAYS[d.getDay()]}, ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
   const fmtCtx = (d) => `${DOW[d.getDay()]}, ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
   const hourLabel = (t) => t.endsWith(':00') ? String(Number(t.slice(0, 2))) : t;
-  const personsLabel = (n) => n === 1 ? '1 Person' : `${n} Personen`;
+  const personsNum = (n) => n >= CONFIG.groupMax ? `${CONFIG.groupMax}+` : String(n);
+  const personsLabel = (n) => n === 1 ? '1 Person' : `${personsNum(n)} Personen`;
 
   const isClosed = (d) => CONFIG.closed.includes(`${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
   const eventOn = (s) => CONFIG.events.find((e) => e.date === s);
@@ -573,16 +587,16 @@ select.input option{color:#141414;background:#f6f3ee}
   const valid = {
     1: () => !!S.date && bookable(parse(S.date)),
     2: () => !!S.time && slotsFor(S.date).includes(S.time),
-    3: () => S.persons >= 1 && S.persons <= CONFIG.maxPersons,
-    4: () => nameOk(S.name) && phoneOk(S.phone),
-    5: () => true
+    3: () => S.persons >= 1 && S.persons <= CONFIG.groupMax,
+    4: () => true,
+    5: () => nameOk(S.name) && phoneOk(S.phone)
   };
   const firstInvalid = () => { for (let i = 1; i <= 5; i++) if (!valid[i]()) return i; return 6; };
 
   /* ── Elemente & Ablauf ── */
   const top = $('top'), meter = $('meter'), glass = $('glass'), glassLg = $('glassLg');
   const nextBtn = $('next'), backBtn = $('back'), sendBtn = $('send'), bar = $('bar');
-  const nameIn = $('name'), phoneIn = $('phone'), occIn = $('occasion'), notesIn = $('notes');
+  const nameIn = $('name'), phoneIn = $('phone'), occIn = $('occasion'), notesIn = $('notes'), groupIn = $('groupSize');
   let view = null;        // angezeigter Kalendermonat
   let autoTimer = 0;
   let pending = false;    // Antwort gegeben, gleich geht's weiter
@@ -672,12 +686,25 @@ select.input option{color:#141414;background:#f6f3ee}
     $('ctx3').textContent = `${fmtCtx(parse(S.date))} · ${S.time} Uhr`;
     let html = '';
     for (let n = 1; n <= CONFIG.maxPersons; n++) html += `<button type="button" class="chip" data-persons="${n}" aria-pressed="${S.persons === n}" aria-label="${personsLabel(n)}">${n}</button>`;
-    html += `<button type="button" class="chip chip--more" data-persons="${CONFIG.maxPersons + 1}" aria-pressed="${S.persons > CONFIG.maxPersons}">Mehr als ${CONFIG.maxPersons} Personen</button>`;
+    html += `<button type="button" class="chip chip--more" data-persons="more" aria-pressed="${S.persons > CONFIG.maxPersons}">Mehr als ${CONFIG.maxPersons} Personen</button>`;
     $('persons').innerHTML = html;
-    $('bigGroup').hidden = !(S.persons > CONFIG.maxPersons);
+    $('more').hidden = !(S.persons > CONFIG.maxPersons);
+    syncGroup();
+  }
+  // Zahlenfeld für größere Gruppen: nie sperren, ab groupMax nur deutlicher auf Anmerkungen/Anruf hinweisen
+  function syncGroup() {
+    const n = S.persons, big = n > CONFIG.maxPersons;
+    if (big && document.activeElement !== groupIn) groupIn.value = personsNum(n);
+    $('grpMinus').disabled = n <= CONFIG.maxPersons + 1;
+    $('grpPlus').disabled = n >= CONFIG.groupMax;
+    $('groupNote').classList.toggle('is-loud', big && n >= CONFIG.groupMax);
+  }
+  function setGroup(n) {
+    S.persons = Math.max(CONFIG.maxPersons + 1, Math.min(CONFIG.groupMax, n));
+    save(); syncGroup(); updateBar();
   }
 
-  /* ── Schritt 4: Kontakt ── */
+  /* ── Schritt 5: Kontakt ── */
   function checkField(wrap, ok, show) {
     if (ok) wrap.classList.remove('has-error');
     else if (show) wrap.classList.add('has-error');
@@ -694,7 +721,7 @@ select.input option{color:#141414;background:#f6f3ee}
   /* ── Text der Anfrage ── */
   function subject() {
     const d = parse(S.date);
-    return `Reservierungsanfrage – ${DOW[d.getDay()]} ${fmtNum(d)}, ${S.time} Uhr, ${S.persons} Pers.`;
+    return `Reservierungsanfrage – ${DOW[d.getDay()]} ${fmtNum(d)}, ${S.time} Uhr, ${personsNum(S.persons)} Pers.`;
   }
   function body() {
     const d = parse(S.date), name = S.name.trim(), notes = S.notes.trim();
@@ -705,7 +732,7 @@ select.input option{color:#141414;background:#f6f3ee}
       '',
       `Datum: ${DAYS[d.getDay()]}, ${fmtNum(d)}`,
       `Uhrzeit: ${S.time} Uhr`,
-      `Personen: ${S.persons}`,
+      `Personen: ${personsNum(S.persons)}`,
       `Name: ${name}`,
       `Telefon: ${S.phone.trim()}`
     ];
@@ -742,10 +769,10 @@ select.input option{color:#141414;background:#f6f3ee}
       row('Uhrzeit', `${S.time} Uhr`, 2) +
       row('Personen', personsLabel(S.persons), 3) +
       '<div class="perf" aria-hidden="true"></div>' +
-      row('Name', S.name.trim(), 4) +
-      row('Telefon', S.phone.trim(), 4) +
-      row('Anlass', S.occasion || 'keine Angabe', 5, !S.occasion) +
-      row('Anmerkungen', S.notes.trim() || 'keine', 5, !S.notes.trim());
+      row('Name', S.name.trim(), 5) +
+      row('Telefon', S.phone.trim(), 5) +
+      row('Anlass', S.occasion || 'keine Angabe', 4, !S.occasion) +
+      row('Anmerkungen', S.notes.trim() || 'keine', 4, !S.notes.trim());
     $('mFrom').innerHTML = `${esc(S.name.trim())} <span class="muted">· deine E-Mail-Adresse</span>`;
     $('mTo').textContent = RECIPIENT;
     $('mSubj').textContent = subject();
@@ -837,8 +864,8 @@ select.input option{color:#141414;background:#f6f3ee}
     if (k === 1) { renderQuick(); renderCalendar(); }
     if (k === 2) renderTimes();
     if (k === 3) renderPersons();
-    if (k === 4) { nameIn.value = S.name; phoneIn.value = S.phone; $('ctx4').textContent = `${fmtCtx(parse(S.date))} · ${S.time} Uhr · ${personsLabel(S.persons)}`; }
-    if (k === 5) { occIn.value = S.occasion; occIn.classList.toggle('is-empty', !S.occasion); notesIn.value = S.notes; updateCounter(); }
+    if (k === 4) { occIn.value = S.occasion; occIn.classList.toggle('is-empty', !S.occasion); notesIn.value = S.notes; updateCounter(); }
+    if (k === 5) { nameIn.value = S.name; phoneIn.value = S.phone; $('ctx5').textContent = `${fmtCtx(parse(S.date))} · ${S.time} Uhr · ${personsLabel(S.persons)}`; }
     if (k === 6) renderSummary();
     if (k === 7) renderDone();
 
@@ -859,7 +886,7 @@ select.input option{color:#141414;background:#f6f3ee}
     $('alt').hidden = k !== 6 || !WEBMAIL;
     let label = 'Weiter';
     if (returnTo && k < 6 && firstInvalid() === 6) label = 'Zur Übersicht';
-    else if (k === 5 && !S.occasion && !S.notes.trim()) label = 'Überspringen';
+    else if (k === 4 && !S.occasion && !S.notes.trim()) label = 'Überspringen';
     $('nextLabel').textContent = label;
   }
 
@@ -952,12 +979,17 @@ select.input option{color:#141414;background:#f6f3ee}
       document.querySelectorAll('#times .chip').forEach((c) => c.setAttribute('aria-pressed', c === b));
       answered(2);
     } else if (b.dataset.persons) {
-      S.persons = Number(b.dataset.persons); save();
-      renderPersons();
-      if (S.persons > CONFIG.maxPersons) {
-        clearTimeout(autoTimer); pending = false; pourLevel(2); updateBar();
-        $('bigGroup').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
-      } else answered(3);
+      if (b.dataset.persons === 'more') {
+        // größere Gruppe: Zahlenfeld aufklappen, hier nicht automatisch weiter
+        if (S.persons <= CONFIG.maxPersons) S.persons = CONFIG.maxPersons + 1;
+        save(); renderPersons();
+        clearTimeout(autoTimer); pending = false; pourLevel(3); updateBar();
+        $('more').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      } else {
+        S.persons = Number(b.dataset.persons); save();
+        renderPersons();
+        answered(3);
+      }
     } else if (b.dataset.goto) { returnTo = true; go(Number(b.dataset.goto), 'forward'); }
   });
 
@@ -970,12 +1002,21 @@ select.input option{color:#141414;background:#f6f3ee}
   phoneIn.addEventListener('blur', () => { if (S.phone.trim()) { $('phoneErr').textContent = 'Das sieht noch nicht nach einer Telefonnummer aus.'; checkField($('fPhone'), phoneOk(S.phone), true); } });
   nameIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); phoneIn.focus(); } });
   phoneIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); nextBtn.click(); } });
+  $('grpMinus').addEventListener('click', () => setGroup(S.persons - 1));
+  $('grpPlus').addEventListener('click', () => setGroup(S.persons + 1));
+  groupIn.addEventListener('focus', () => groupIn.select());
+  groupIn.addEventListener('input', () => {
+    const v = parseInt(groupIn.value.replace(/\D/g, ''), 10);
+    if (v > CONFIG.maxPersons) setGroup(v);       // Zwischenstände beim Tippen (z. B. „1“ auf dem Weg zu „15“) ignorieren
+  });
+  groupIn.addEventListener('blur', syncGroup);
+  groupIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); groupIn.blur(); nextBtn.click(); } });
   occIn.addEventListener('change', () => { S.occasion = occIn.value; occIn.classList.toggle('is-empty', !S.occasion); save(); updateBar(); });
   notesIn.addEventListener('input', () => { S.notes = notesIn.value; save(); updateCounter(); updateBar(); });
 
   nextBtn.addEventListener('click', () => {
     const k = S.step;
-    if (k === 4 && !validateContact(true)) return;
+    if (k === 5 && !validateContact(true)) return;
     if (k < 6 && valid[k]()) { pourLevel(k); go(nextTarget(k), 'forward'); }
   });
   backBtn.addEventListener('click', goBack);
