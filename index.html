@@ -238,10 +238,14 @@ select.input option{color:#141414;background:#f6f3ee}
 .again{display:block;margin:28px auto 0;padding:12px 18px;border:0;background:none;cursor:pointer;font:600 14px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--ink-4);text-underline-offset:6px}
 
 /* ── Aktionsleiste ── */
-.bar{position:sticky;bottom:0;z-index:5;display:grid;padding:28px 22px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) calc(100% - 24px),rgba(20,20,20,0))}
-.bar__act{grid-area:1/1;transition:opacity .35s var(--ease),transform .35s var(--ease)}
-.bar.is-off{pointer-events:none;background:linear-gradient(to top,var(--bg) 44px,rgba(20,20,20,0) 74px)}
-.bar.is-off .bar__act{opacity:0;transform:translateY(14px)}
+/* Safari (iOS 26) färbt den Bereich unter seiner Leiste nach der Hintergrundfarbe der unten klebenden Leiste:
+   deshalb eine echte, dunkle Hintergrundfarbe und der weiche Übergang als eigene Ebene darüber */
+.bar{position:sticky;bottom:0;z-index:5;display:grid;margin-top:24px;padding:4px 22px calc(16px + env(safe-area-inset-bottom));background:var(--bg)}
+.bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:24px;background:linear-gradient(to top,var(--bg),rgba(20,20,20,0));pointer-events:none}
+.bar__act{grid-area:1/1;animation:barIn .35s var(--ease)}
+@keyframes barIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bar.is-off{padding-top:10px}
+.bar.is-off .bar__act{display:none}
 /* „System von sumrize“: auf dem Handy nur dort, wo unten kein Knopf steht */
 .bar .credit{grid-area:1/1;align-self:end;margin:0;transition:opacity .35s var(--ease)}
 .bar:not(.is-off) .credit{opacity:0;pointer-events:none}
