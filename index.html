@@ -238,8 +238,14 @@ select.input option{color:#141414;background:#f6f3ee}
 .again{display:block;margin:28px auto 0;padding:12px 18px;border:0;background:none;cursor:pointer;font:600 14px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--ink-4);text-underline-offset:6px}
 
 /* ── Aktionsleiste ── */
-.bar{position:sticky;bottom:0;z-index:5;padding:28px 22px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) calc(100% - 24px),rgba(20,20,20,0));transition:opacity .35s var(--ease),transform .35s var(--ease)}
-.bar.is-off{opacity:0;transform:translateY(14px);pointer-events:none}
+.bar{position:sticky;bottom:0;z-index:5;display:grid;padding:28px 22px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) calc(100% - 24px),rgba(20,20,20,0))}
+.bar__act{grid-area:1/1;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.bar.is-off{pointer-events:none;background:linear-gradient(to top,var(--bg) 44px,rgba(20,20,20,0) 74px)}
+.bar.is-off .bar__act{opacity:0;transform:translateY(14px)}
+/* „System von sumrize“: auf dem Handy nur dort, wo unten kein Knopf steht */
+.bar .credit{grid-area:1/1;align-self:end;margin:0;transition:opacity .35s var(--ease)}
+.bar:not(.is-off) .credit{opacity:0;pointer-events:none}
+.bar.is-off .credit a{pointer-events:auto}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:58px;padding:0 20px;border:0;border-radius:var(--r);cursor:pointer;text-decoration:none;font:600 17px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;transition:transform .15s,opacity .2s;-webkit-user-select:none;user-select:none}
 .btn:active{transform:scale(.985)}
 .btn svg{width:19px;height:19px;flex:none}
@@ -277,6 +283,9 @@ select.input option{color:#141414;background:#f6f3ee}
   .panel__bottom{bottom:52px}
   .panel__bottom blockquote{margin:0 0 22px;max-width:460px;font:italic 400 24px/1.45 var(--serif)}
   .panel__bottom p{margin:0;font:500 14px/1.8 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+  .bar .credit{grid-area:auto;margin:12px 0 0}
+  .bar:not(.is-off) .credit{opacity:1;pointer-events:auto}
+  .bar[data-step="6"] .credit{display:none}
   .panel__bottom .credit{margin:26px 0 0;text-align:left}
   .panel__bottom .credit a{padding:0;color:rgba(246,243,238,.6)}
   .panel__bottom .credit a::before{width:28px}
@@ -487,12 +496,12 @@ select.input option{color:#141414;background:#f6f3ee}
             <p class="addrline">Kleinkunstkneipe Schorschl<br>Georgenstr.&nbsp;19 · 99817 Eisenach</p>
           </div>
           <button type="button" class="again" id="again">Neue Anfrage starten</button>
-          <p class="credit"><a href="https://sumrize.de" target="_blank" rel="noopener">System von <span>sumrize</span></a></p>
         </section>
       </form>
     </main>
 
     <div class="bar is-off" id="bar">
+      <div class="bar__act">
       <button type="button" class="btn btn--primary" id="next">
         <span id="nextLabel">Weiter</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -503,6 +512,8 @@ select.input option{color:#141414;background:#f6f3ee}
       </a>
       <p class="alt" id="alt" hidden>E-Mails im Browser? Direkt mit <a id="altGmail" href="#" target="_blank" rel="noopener" data-mailer="gmail">Gmail</a> oder <a id="altOutlook" href="#" target="_blank" rel="noopener" data-mailer="outlook">Outlook</a> senden</p>
       <p class="privacy" id="privacy" hidden>Deine Angaben werden nur zur Bearbeitung deiner Reservierung verwendet. <a id="privacyLink" href="#" target="_blank" rel="noopener">Datenschutz</a></p>
+      </div>
+      <p class="credit"><a href="https://sumrize.de" target="_blank" rel="noopener">System von <span>sumrize</span></a></p>
     </div>
   </div>
 </div>
@@ -888,6 +899,7 @@ select.input option{color:#141414;background:#f6f3ee}
     const k = S.step;
     const showNext = (k <= 3 && valid[k]() && !pending) || k === 4 || k === 5;
     bar.classList.toggle('is-off', !(showNext || k === 6));
+    bar.dataset.step = k;
     nextBtn.hidden = k >= 6;
     sendBtn.hidden = k !== 6;
     $('privacy').hidden = k !== 6;
