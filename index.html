@@ -230,6 +230,11 @@ select.input option{color:#141414;background:#f6f3ee}
 .signoff img{display:block;width:116px;height:auto;margin:0 auto 18px;opacity:.8}
 .signoff blockquote{margin:0 auto;max-width:330px;font:italic 400 17px/1.55 var(--serif)}
 .signoff .addrline{margin:18px 0 0;font:500 13.5px/1.7 var(--cond);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+.credit{margin:40px 0 0;text-align:center}
+.credit a{display:inline-flex;align-items:center;gap:12px;padding:8px 2px;color:var(--ink-3);text-decoration:none;font:500 11.5px/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;transition:color .25s}
+.credit a::before,.credit a::after{content:"";width:22px;height:1px;background:var(--ink-4)}
+.credit span{font:600 15px/1 var(--cond);letter-spacing:.05em;text-transform:none;color:var(--ink-2);transition:color .25s}
+@media (hover:hover){.credit a:hover{color:var(--ink-2)}.credit a:hover span{color:var(--ink)}}
 .again{display:block;margin:28px auto 0;padding:12px 18px;border:0;background:none;cursor:pointer;font:600 14px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--ink-4);text-underline-offset:6px}
 
 /* ── Aktionsleiste ── */
@@ -272,6 +277,11 @@ select.input option{color:#141414;background:#f6f3ee}
   .panel__bottom{bottom:52px}
   .panel__bottom blockquote{margin:0 0 22px;max-width:460px;font:italic 400 24px/1.45 var(--serif)}
   .panel__bottom p{margin:0;font:500 14px/1.8 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+  .panel__bottom .credit{margin:26px 0 0;text-align:left}
+  .panel__bottom .credit a{padding:0;color:rgba(246,243,238,.6)}
+  .panel__bottom .credit a::before{width:28px}
+  .panel__bottom .credit a::after{display:none}
+  .panel__bottom .credit span{color:rgba(246,243,238,.78)}
   .app{width:100%;max-width:500px}
   .top .logo{visibility:hidden}
   .top .glass{--w:48px;--h:74px;--t:2px;--b:6px}
@@ -293,6 +303,7 @@ select.input option{color:#141414;background:#f6f3ee}
     <div class="panel__bottom">
       <blockquote>„Hier gibt’s keine Fremden, nur Freunde, die wir noch nicht getroffen haben!“</blockquote>
       <p>Mo – Sa ab 17 Uhr · So ab 18 Uhr<br>Georgenstraße 19 · 99817 Eisenach</p>
+      <p class="credit"><a href="https://sumrize.de" target="_blank" rel="noopener" tabindex="-1">System von <span>sumrize</span></a></p>
     </div>
   </aside>
 
@@ -476,6 +487,7 @@ select.input option{color:#141414;background:#f6f3ee}
             <p class="addrline">Kleinkunstkneipe Schorschl<br>Georgenstr.&nbsp;19 · 99817 Eisenach</p>
           </div>
           <button type="button" class="again" id="again">Neue Anfrage starten</button>
+          <p class="credit"><a href="https://sumrize.de" target="_blank" rel="noopener">System von <span>sumrize</span></a></p>
         </section>
       </form>
     </main>
